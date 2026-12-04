@@ -30,8 +30,8 @@ import (
 )
 
 const (
-	Version   = "3.8.0"
-	BuildDate = "2026-11-17"
+	Version   = "3.8.1"
+	BuildDate = "2026-12-04"
 )
 
 func main() {
@@ -228,6 +228,8 @@ func setupRoutes(app *fiber.App, h *handlers.Handler, authService *services.Auth
 
 	// Snippets
 	protected.Get("/snippets", h.SnippetsList)
+	protected.Post("/snippets/basic_auth/users", edit, h.BasicAuthUserAdd)
+	protected.Post("/snippets/basic_auth/users/delete", edit, h.BasicAuthUserDelete)
 	protected.Post("/snippets/:name", edit, h.SnippetUpdate)
 
 	// Certificates

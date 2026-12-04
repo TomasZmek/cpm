@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-**CPM - Caddy Proxy Manager** — a lightweight Go web UI for managing a Caddy reverse proxy. Distributed as a ~6 MB Docker image (`perteus/caddy-ui` on Docker Hub). Current released version: **3.8.0**.
+**CPM - Caddy Proxy Manager** — a lightweight Go web UI for managing a Caddy reverse proxy. Distributed as a ~6 MB Docker image (`perteus/caddy-ui` on Docker Hub). Current released version: **3.8.1**.
 
 - GitHub: https://github.com/TomasZmek/cpm
 - Docker Hub: `perteus/caddy-ui`
@@ -40,7 +40,7 @@ Version is authoritative in `cmd/cpm/main.go` constants `Version` and `BuildDate
 
 ## Tech stack
 
-- **Go 1.26** (module: `github.com/TomasZmek/cpm`)
+- **Go 1.27** (module: `github.com/TomasZmek/cpm`)
 - **Fiber v3** — HTTP framework (`fiber.Ctx` is an interface: handlers take `c fiber.Ctx`; redirects are `c.Redirect().To()`, view bindings `c.ViewBind()`, the fasthttp context `c.RequestCtx()`)
 - **gofiber/template/html** — HTML template engine (Go `html/template`-compatible)
 - **HTMX** — frontend interactivity (no build step, CDN)
@@ -155,6 +155,7 @@ Roles are enforced per route in `setupRoutes` (`cmd/cpm/main.go`) via `middlewar
 - **File paths**: site filenames from URL params, forms or imports go through `ValidateSiteFilename` (`services/caddy.go`). Backup restore accepts only paths that `CreateBackup` produces.
 - **Output**: HTML built by hand in handlers must use `escapeHTML`; redirects to the Referer go through `safeRedirectTarget`.
 - **Secrets**: files containing tokens or password hashes are written with `0600`.
+- **Config changes are transactional** (#23): a handler that changes configuration runs it through `CaddyService.ApplyChange(func() error)` (`services/configtx.go`), which snapshots `Caddyfile`, `snippets.caddy`, `.snippets_config.json`, `wildcard.json`, `settings.json` and everything under `sites/`, validates + reloads, and restores the snapshot when Caddy rejects the result (`ReloadResult.RolledBack`); report it with `applyFlash` / `applyErrorMessage` (`handlers/apply.go`). Services write config files with `writeConfigFile` (temp file + rename; `Caddyfile` and `snippets.caddy` in place, as Caddy may bind-mount them as single files). The access log settings and the Caddyfile import keep their own rollback.
 - **CSRF**: forms include `<input type="hidden" name="_csrf" value="{{.CSRFToken}}">`; HTMX/fetch requests send the `X-CSRF-Token` header (set globally in `layouts/base.html`). The token is `csrf.TokenFromContext(c)`. Fiber v3 also checks that unsafe requests come from the page's own origin (`Origin`/`Referer` against scheme + host). Behind a reverse proxy that terminates TLS (Caddy) the scheme/host come from `X-Forwarded-*`, honoured only for `TRUSTED_PROXIES` (env, default `private,loopback`); `TRUSTED_ORIGINS` adds allowed origins. App and middleware setup live in `newApp` (`cmd/cpm/main.go`), tested in `cmd/cpm/app_test.go` incl. the Caddy cases. A rejected token (e.g. after a restart, tokens are in memory) redirects back with a flash (`handlers.CSRFError`).
 
 ### UI themes
