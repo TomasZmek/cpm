@@ -30,8 +30,8 @@ import (
 )
 
 const (
-	Version   = "3.8.0"
-	BuildDate = "2026-11-17"
+	Version   = "3.8.1"
+	BuildDate = "2026-12-04"
 )
 
 func main() {

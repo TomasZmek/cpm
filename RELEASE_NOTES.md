@@ -1,4 +1,6 @@
-# CPM v3.8.1 - Unreleased
+# CPM v3.8.1 - Basic auth users & safe config changes
+
+Released 2026-12-04. Docker images: `perteus/caddy-ui:3.8.1` (Docker Hub), `ghcr.io/tomaszmek/cpm:3.8.1`; offline packages for amd64 and arm64 are attached to the GitHub release.
 
 ## ✨ New Features
 
