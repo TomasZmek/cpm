@@ -14,8 +14,8 @@ require (
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect
 	github.com/gofiber/schema v1.9.3 // indirect
-	github.com/gofiber/template/v2 v2.1.7 // indirect
-	github.com/gofiber/utils/v2 v2.6.5 // indirect
+	github.com/gofiber/template/v2 v2.1.8 // indirect
+	github.com/gofiber/utils/v2 v2.6.6 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/klauspost/compress v1.20.4 // indirect
 	github.com/mattn/go-colorable v0.1.16 // indirect
@@ -43,7 +43,7 @@ require (
 	github.com/TomasZmek/cpm/modules/dockhand v0.0.0
 	github.com/TomasZmek/cpm/sdk v0.0.0
 	github.com/gofiber/fiber/v3 v3.7.0
-	github.com/gofiber/template/html/v3 v3.1.1
+	github.com/gofiber/template/html/v3 v3.1.2
 	github.com/leonelquinteros/gotext v1.8.0
 	github.com/moby/moby/api v1.57.0
 	github.com/moby/moby/client v0.6.3
