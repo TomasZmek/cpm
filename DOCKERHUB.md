@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.8.1-blue" alt="Version">
+  <img src="https://img.shields.io/badge/version-3.8.2-blue" alt="Version">
   <img src="https://img.shields.io/badge/Go-1.27-00ADD8?logo=go" alt="Go">
   <img src="https://img.shields.io/badge/image_size-~6MB-green" alt="Image Size">
   <img src="https://img.shields.io/badge/platforms-amd64%20%7C%20arm64-lightgrey" alt="Platforms">
@@ -67,7 +67,7 @@
 
 ```bash
 docker pull perteus/caddy-ui:latest
-docker pull perteus/caddy-ui:3.8.1
+docker pull perteus/caddy-ui:3.8.2
 ```
 
 ### Docker Compose
@@ -88,7 +88,7 @@ services:
       - ./caddy-data:/data
 
   cpm:
-    image: perteus/caddy-ui:3.8.1
+    image: perteus/caddy-ui:3.8.2
     container_name: cpm
     ports:
       - "8501:8501"
@@ -107,7 +107,7 @@ On Synology add `privileged: true` for Docker socket access.
 
 ```yaml
 cpm:
-  image: perteus/caddy-ui:3.8.1
+  image: perteus/caddy-ui:3.8.2
   privileged: true
   volumes:
     - /volume1/docker/caddy-config:/caddy-config
@@ -135,6 +135,7 @@ cpm:
 
 | Version | Notes |
 |---------|-------|
+| **3.8.2** | 🔒 Security update — Go 1.27.5, x/net, x/crypto, Fiber 3.8.0 and other module updates |
 | **3.8.1** | 🔐 Basic auth users in the UI, rejected config changes rolled back; Go 1.27.4 |
 | **3.8.0** | 🗒️ Notes for rules, change your own password, plural forms, CI; OpenTelemetry security update |
 | **3.7.1** | 🐛 Bug fixes — saving a rule no longer changes its imports, form errors shown in the form, delete on rule detail |
@@ -155,6 +156,11 @@ cpm:
 | **3.0.1** | 🔐 Wildcard SSL, migration tools, UI improvements |
 | **3.0.0** | 🎉 Complete Go rewrite (794MB → 6MB) |
 | 2.x | Python version (deprecated) |
+
+### v3.8.2 - Security update
+- 🔒 Go 1.27.5 (6 vulnerabilities in `net/http`, `encoding/json`, `mime/multipart`), `x/net` 0.65.0, `x/crypto` 0.62.0
+- 🔧 Fiber 3.8.0, Docker client 0.6.4, OpenTelemetry 1.48.0 and other module updates
+- 🔧 CI pins the exact Go patch release
 
 ### v3.8.1 - Basic auth users & safe config changes
 - ✅ **Basic auth users in the UI** — add users, set a new password and remove users in Snippets → Basic Authentication (#41)
