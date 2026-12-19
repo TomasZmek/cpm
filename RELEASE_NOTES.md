@@ -1,3 +1,20 @@
+# CPM v3.8.2 - Security update
+
+Released 2026-12-19. Docker images: `perteus/caddy-ui:3.8.2` (Docker Hub), `ghcr.io/tomaszmek/cpm:3.8.2`; offline packages for amd64 and arm64 are attached to the GitHub release.
+
+## 🔒 Security
+
+- Go updated from 1.27.4 to **1.27.5** (`Dockerfile`, `Dockerfile.alpine`, CI) — fixes GO-2026-7037, GO-2026-7038, GO-2026-7039, GO-2026-7049, GO-2026-7051 and GO-2026-7052 in `net/http`, `encoding/json` and `mime/multipart`.
+- `golang.org/x/net` 0.65.0 (fixes GO-2026-7051, GO-2026-7052), `golang.org/x/crypto` 0.62.0, `x/sys` 0.51.0, `x/text` 0.45.0.
+- Go modules updated: Fiber 3.8.0 with `fasthttp` 1.83.0, `gofiber/template/html` 3.1.2, Docker client `moby/moby/client` 0.6.4 and `moby/api` 1.57.1, `klauspost/compress` 1.21.0, OpenTelemetry 1.48.0.
+
+## 🔧 Under the hood
+
+- CI pins the exact Go patch release (`1.27.5`) instead of `1.27.x`: with `1.27.x` `setup-go` used the 1.27.4 already cached on the runner, so `govulncheck` reported vulnerabilities that the Docker images no longer had.
+- CI uses `actions/setup-go` v7.
+
+---
+
 # CPM v3.8.1 - Basic auth users & safe config changes
 
 Released 2026-12-04. Docker images: `perteus/caddy-ui:3.8.1` (Docker Hub), `ghcr.io/tomaszmek/cpm:3.8.1`; offline packages for amd64 and arm64 are attached to the GitHub release.
